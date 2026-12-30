@@ -132,7 +132,19 @@
   summary { font-weight:700; font-size:1.1rem; cursor:pointer; }
   details p { margin-top:10px; color:#41546a; max-width:60ch; }
 
-  .review .wrap { display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .review { background:#fff8e6; }
+  .review .wrap { display:grid; grid-template-columns:1fr 1.5fr; gap:60px; align-items:center; }
+  .score .num { font:800 6rem/1 "Bricolage Grotesque",Figtree,sans-serif; letter-spacing:-.04em; margin:22px 0 8px; }
+  .score svg { width:170px; display:block; margin-bottom:10px; }
+  figure { margin:0; }
+  blockquote { margin:0; font:600 clamp(1.5rem,3.2vw,2.2rem)/1.25 "Bricolage Grotesque",Figtree,sans-serif; letter-spacing:-.015em; }
+  figcaption { margin-top:14px; color:var(--muted); }
+  .topics-t { margin-top:30px; font-weight:700; }
+  .topics { list-style:none; display:flex; flex-wrap:wrap; gap:9px; margin:12px 0 28px; padding:0; }
+  .topics li { background:#fff; border:1px solid #ecdcae; border-radius:9px; padding:6px 13px; font-size:.97rem; }
+  .acts { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn.line { background:none; color:var(--green); box-shadow:inset 0 0 0 2px var(--green); }
+  .btn.line:hover { background:var(--green); color:#fff; }
 
   footer { background:var(--navy); color:#c9d9ec; padding:44px 0; }
   footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap; }
@@ -143,7 +155,7 @@
   .bar { display:none; }
   @media (max-width:900px) {
     .top nav, .stars { display:none; }
-    .scene, .rx .wrap, .visit, .faq .wrap { grid-template-columns:minmax(0,1fr); gap:30px; }
+    .scene, .rx .wrap, .visit, .faq .wrap, .review .wrap { grid-template-columns:minmax(0,1fr); gap:30px; }
     .copy { padding:26px 0 0; }
     .tiles { grid-template-columns:repeat(2,1fr); }
     .rx .txt { padding:56px 0 0; } .rx .pic { margin-top:0; max-width:320px; }
@@ -178,7 +190,7 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#087a4a"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>
         Health Care Pharmacy
       </a>
-      <nav aria-label="Main"><a href="#need">Medicines</a><a href="#prescription">Prescription</a><a href="#visit">Find us</a></nav>
+      <nav aria-label="Main"><a href="#need">Medicines</a><a href="#prescription">Prescription</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a></nav>
       <a class="tel" href="tel:+923067426666">0306 7426666</a>
     </header>
 
@@ -271,6 +283,26 @@
   </div>
 </section>
 
+<section class="review" id="reviews">
+  <div class="wrap">
+    <div class="score">
+      <h2>What people say on Google</h2>
+      <p class="num">5.0</p>
+      <svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/></svg>
+      <p>19 Google reviews, December 2026</p>
+    </div>
+    <div class="said">
+      <figure>
+        <blockquote>&ldquo;Most reliable and trusted pharmacy in mian channu&rdquo;</blockquote>
+        <figcaption>khawar shahbaz, Google review</figcaption>
+      </figure>
+      <p class="topics-t">What reviewers mention</p>
+      <ul class="topics"><li>Medicine</li><li>Reliable pharmacy</li><li>Cooperative</li><li>Helpful team</li><li>Medicine availability</li></ul>
+      <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read all reviews</a><a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a review</a></div>
+    </div>
+  </div>
+</section>
+
 <section id="visit">
   <div class="wrap visit">
     <div>
@@ -297,12 +329,7 @@
   </div>
 </section>
 
-<section class="review">
-  <div class="wrap">
-    <div><h2>Been to our pharmacy?</h2><p class="lead">Share your honest experience on Google. It helps other people in Mian Channu.</p></div>
-    <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a Google review</a>
-  </div>
-</section>
+
 
 <footer>
   <div class="wrap">
