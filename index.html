@@ -86,6 +86,7 @@
   .now { font-weight:600; color:var(--on2); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
   .now::before { content:""; width:11px; height:11px; border-radius:50%; background:#1fc77a; flex:none; }
   h1 { font-size:clamp(2.6rem,5.4vw,4.3rem); font-weight:800; }
+  h1[lang=ur] { font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif; font-weight:600; font-size:clamp(2.1rem,4.2vw,3.3rem); line-height:2; letter-spacing:0; text-align:left; }
   .copy > p.sub { margin-top:18px; font-size:1.15rem; color:var(--on2); max-width:33em; }
   .ask { margin-top:28px; background:#fff; color:var(--ink); border-radius:18px; padding:18px; }
   .ask label { font-weight:700; display:block; margin-bottom:9px; }
@@ -184,8 +185,8 @@
     <main class="scene" id="main">
       <div class="copy">
         <p class="now" id="now">Open now, 24 hours a day</p>
-        <h1>The 24-hour pharmacy in Mian Channu</h1>
-        <p class="sub">Near the railway station in Mohalla Rehmania. Ask us about a medicine first, then come any time, day or night.</p>
+        <h1 lang="ur" dir="rtl">میاں چنوں میں<br>24 گھنٹے کھلی فارمیسی</h1>
+        <p class="sub">Your 24-hour pharmacy in Mian Channu, near the railway station in Mohalla Rehmania. Ask us about a medicine first, then come any time, day or night.</p>
         <form class="ask" id="ask" action="https://wa.me/923067426666" method="get">
           <label for="med">Which medicine do you need?</label>
           <div class="row">
