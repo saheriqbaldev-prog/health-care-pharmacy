@@ -45,9 +45,9 @@
 </script>
 <style>
   :root { --green:#087a4a; --green-d:#055a36; --blue:#1769b5; --navy:#0d2444; --ink:#14263b; --muted:#506177; --line:#d9e2ea; --mint:#e9f5ef; --lamp:#ffd36b; }
-  .night { --on:#fff; --on2:#d3e0ef; --btnline:#a9bfd9; }
+  .night, .top { --on:#fff; --on2:#d3e0ef; --btnline:#a9bfd9; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; scroll-padding-top:20px; }
+  html { scroll-behavior:smooth; scroll-padding-top:88px; interpolate-size:allow-keywords; }
   body { margin:0; color:var(--ink); background:#fff; font:17px/1.6 Figtree,"Segoe UI",Roboto,Arial,sans-serif; }
   .wrap { width:min(1120px,100% - 40px); margin-inline:auto; }
   h1,h2,h3 { font-family:"Bricolage Grotesque",Figtree,"Segoe UI",sans-serif; line-height:1.08; letter-spacing:-.025em; margin:0; text-wrap:balance; }
@@ -70,7 +70,10 @@
   @keyframes show { 0% { opacity:0; transform:scale(1); } 6%, 33% { opacity:1; } 40% { opacity:0; transform:scale(1.05); } 100% { opacity:0; } }
   .photos picture:first-child img { animation-delay:-1.3s; object-position:100% 0; transform-origin:100% 0; }
   .photos::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(13,36,68,.82),rgba(13,36,68,0) 130px),linear-gradient(90deg,rgba(13,36,68,.98),rgba(13,36,68,.94) 36%,rgba(13,36,68,.12) 60%,rgba(13,36,68,.05)); }
-  .top { position:relative; display:flex; align-items:center; gap:30px; padding:22px 0; }
+  .top { position:fixed; inset:0 0 auto; z-index:6; color:#fff; transition:background .25s; } .top .wrap { display:flex; align-items:center; gap:30px; padding:22px 0; transition:padding .25s; }
+  .top.solid { background:var(--navy); } .top.solid .wrap { padding:10px 0; }
+  .skip { position:fixed; left:16px; top:-80px; z-index:9; background:#fff; padding:12px 18px; border-radius:10px; font-weight:700; } .skip:focus { top:12px; }
+  .hero { padding-top:94px; }
   .brand { display:flex; align-items:center; gap:11px; margin-right:auto; color:inherit; text-decoration:none; font:800 1.2rem "Bricolage Grotesque",Figtree,sans-serif; }
   .brand svg { width:50px; height:50px; }
   .top nav { display:flex; gap:28px; }
@@ -92,17 +95,21 @@
 
   /* facts */
   .facts { background:var(--green); color:#fff; }
-  .facts .wrap { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; padding-block:26px; }
+  .facts .wrap { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:32px; padding-block:26px; }
   .facts b { font:800 1.5rem "Bricolage Grotesque",Figtree,sans-serif; display:block; line-height:1.2; }
   .facts a { color:#fff; }
+  .hours { display:flex; gap:4px; height:26px; align-items:end; margin:10px 0 8px; } .hours i { width:8px; height:16px; border-radius:2px; background:#8fd6b4; } .hours i.on { height:26px; background:var(--lamp); }
 
   /* categories */
-  .tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:36px; }
-  .tile { display:flex; align-items:center; gap:18px; padding:20px; border-radius:18px; text-decoration:none; color:var(--ink); background:var(--c); transition:transform .18s; }
-  .tile:hover { transform:translateY(-4px); }
-  .tile svg { width:84px; height:84px; flex:none; }
-  .tile h3 { font-size:1.22rem; font-weight:600; line-height:1.2; }
-  .tile span { display:block; margin-top:6px; font-size:.97rem; color:#41546a; }
+  .shelf { display:grid; grid-template-columns:repeat(3,1fr); margin-top:38px; padding:12px 12px 2px; border-radius:22px; background:var(--navy); overflow:hidden; }
+  .shelf a { display:flex; flex-direction:column; color:var(--ink); text-decoration:none; background:linear-gradient(#fffbe8,#dcefe5 62%); }
+  .shelf svg { display:block; width:min(88%,300px); margin:22px auto 0; transition:transform .3s cubic-bezier(.2,.7,.2,1); transform-origin:50% 100%; }
+  .tag { display:block; flex:1; background:var(--navy); padding-block:14px 18px; }
+  .tag h3 { font-size:1.22rem; font-weight:600; line-height:1.2; color:#fff; letter-spacing:-.01em; }
+  .tag > span { color:#c9d9ec; font-size:.97rem; }
+  .tag { padding-inline:22px; transition:background .2s; }
+  .shelf a:hover svg { transform:translateY(-8px) scale(1.04); } .shelf a:hover .tag, .shelf a:active .tag { background:var(--green); } .shelf a:hover .tag > span { color:#fff; }
+  .shelf a:focus-visible { outline-offset:-5px; }
 
   /* companies */
   .brands { background:var(--mint); overflow:hidden; }
@@ -126,7 +133,7 @@
   /* small motion */
   .now::before { animation:pulse 2.4s ease-out infinite; }
   @keyframes pulse { from { box-shadow:0 0 0 0 rgba(31,199,122,.6); } 70%, to { box-shadow:0 0 0 12px rgba(31,199,122,0); } }
-  .tile svg { transition:transform .25s; } .tile:hover svg { transform:rotate(-7deg) scale(1.1); }
+  .js .shelf svg { opacity:0; translate:0 -46px; transition:opacity .35s var(--d,0s), translate .6s cubic-bezier(.3,1.3,.5,1) var(--d,0s), transform .3s; } .js .shelf a.in svg { opacity:1; translate:0 0; }
 
   .copy > * { animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards; } .copy > :nth-child(2) { animation-delay:.1s; } .copy > :nth-child(3) { animation-delay:.2s; } .copy > :nth-child(4) { animation-delay:.3s; }
   @keyframes rise { from { opacity:0; transform:translateY(28px); } }
@@ -139,28 +146,32 @@
   .rx { background:var(--navy); color:#fff; padding:0; overflow:hidden; }
   .rx .wrap { display:grid; grid-template-columns:1.2fr 1fr; gap:48px; align-items:center; }
   .rx .txt { padding:72px 0; }
-  .rx .lead { color:#c9d9ec; margin-bottom:26px; }
-  .rx .pic { align-self:end; display:block; width:100%; max-width:400px; margin:44px auto 0; }
+  .steps { list-style:none; counter-reset:s; margin:26px 0 30px; padding:0; display:grid; gap:14px; font-size:1.12rem; } .steps li { counter-increment:s; display:flex; align-items:center; gap:14px; } .steps li::before { content:counter(s); flex:none; width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:#fff; color:var(--navy); font-weight:700; }
+  .rx .pic { align-self:end; display:block; width:100%; max-width:480px; margin:44px auto 0; }
   .rx small { display:block; margin-top:16px; font-size:.97rem; color:#c9d9ec; }
 
   /* visit */
-  .visit { display:grid; grid-template-columns:1fr 1.35fr; gap:52px; }
-  dl { margin:26px 0; }
-  dl div { padding:15px 0; border-top:1px solid var(--line); }
+  .place { position:relative; overflow:clip; } .visit { display:grid; grid-template-columns:minmax(0,440px) 1fr; gap:60px; }
+  .front { display:block; width:100%; height:auto; border-radius:16px; margin-top:24px; }
+  dl { margin:20px 0 24px; }
+  dl div { padding:13px 0; border-bottom:1px solid var(--line); }
   dt { color:var(--muted); font-size:.97rem; }
   dd { margin:2px 0 0; font-weight:700; }
-  iframe { width:100%; height:100%; min-height:420px; border:0; border-radius:20px; background:var(--mint); }
+  iframe { position:absolute; top:0; right:0; height:100%; width:calc(50% - min(1120px,100% - 40px)/2 + min(1120px,100% - 40px) - 500px); border:0; background:var(--mint); }
 
   .faq { background:var(--mint); }
   .faq .wrap { display:grid; grid-template-columns:1fr 1.5fr; gap:52px; }
-  details { border-top:1px solid #bfd9cb; padding:19px 0; }
+  details { border-top:1px solid #bfd9cb; padding:10px 0; }
   details:last-child { border-bottom:1px solid #bfd9cb; }
-  summary { font-weight:700; font-size:1.1rem; cursor:pointer; }
+  summary { font-weight:700; font-size:1.1rem; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:20px; min-height:44px; } summary::-webkit-details-marker { display:none; }
+  summary::after { content:""; flex:none; width:16px; height:16px; background:linear-gradient(var(--green),var(--green)) 50%/16px 3px no-repeat,linear-gradient(var(--green),var(--green)) 50%/3px 16px no-repeat; transition:transform .25s; } details[open] summary::after { transform:rotate(45deg); }
+  details::details-content { height:0; overflow:clip; transition:height .3s, content-visibility .3s allow-discrete; } details[open]::details-content { height:auto; }
   details p { margin-top:10px; color:#41546a; max-width:60ch; }
 
   .review { background:#cfe4ef; padding:38px 0; }
   .rhead { display:flex; align-items:center; justify-content:space-between; gap:16px 32px; flex-wrap:wrap; margin-bottom:22px; }
-  .rhead h2 { font-size:clamp(1.4rem,2.6vw,1.8rem); }
+  .rhead h2 { font-size:clamp(1.25rem,2.2vw,1.55rem); }
+  .score { display:flex; align-items:center; gap:20px; } .score > b { font:800 4.6rem/1 "Bricolage Grotesque",Figtree,sans-serif; letter-spacing:-.05em; color:var(--green); } .score svg { display:block; width:128px; margin-bottom:6px; }
   .cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,1fr); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
   .cards::-webkit-scrollbar { display:none; }
   .card { display:flex; background:#fff; border-radius:28px; padding:26px 22px; color:var(--ink); text-decoration:none; scroll-snap-align:start; }
@@ -176,11 +187,12 @@
   .btn.line { background:none; color:var(--green); box-shadow:inset 0 0 0 2px var(--green); }
   .btn.line:hover { background:var(--green); color:#fff; }
 
-  footer { background:var(--navy); color:#c9d9ec; padding:44px 0; }
-  footer .wrap { display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap; }
-  footer a { color:#fff; }
-  footer .brand { color:#fff; margin-bottom:10px; }
-  .ur { font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif; font-size:1.5rem; line-height:2.3; color:#fff; }
+  footer { background:var(--navy); color:#c9d9ec; padding:64px 0 112px; text-align:center; }
+  footer .acts { justify-content:center; } footer .acts .btn { min-height:52px; padding:0 24px; }
+  .btn.ghost { background:none; color:#fff; box-shadow:inset 0 0 0 2px #a9bfd9; } .btn.ghost:hover { background:#fff; color:var(--navy); }
+  .ur { font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif; font-size:clamp(1.7rem,4.6vw,3.2rem); line-height:2.2; color:#fff; margin-bottom:26px; }
+  .base { display:flex; justify-content:space-between; align-items:center; gap:16px 28px; flex-wrap:wrap; text-align:left; margin-top:60px; }
+  .base .brand { color:#fff; margin:0; }
 
   .chat { position:fixed; right:24px; bottom:24px; z-index:5; box-shadow:0 0 0 3px #fff; }
   .bar { display:none; }
@@ -190,12 +202,12 @@
   }
   @media (max-width:900px) {
     .top nav { display:none; }
-    .hero { display:flow-root; }
+    .hero { display:flow-root; padding-top:84px; } .top .wrap { padding:14px 0; }
     .photos { position:relative; inset:auto; width:auto; z-index:0; aspect-ratio:16/9; overflow:hidden; } .photos::after { display:none; }
     .scene, .rx .wrap, .visit, .faq .wrap { grid-template-columns:minmax(0,1fr); gap:30px; }
     .review { padding:32px 0; }
     .copy { padding:26px 0 32px; }
-    .tiles { grid-template-columns:repeat(2,1fr); }
+    .place { padding-bottom:0; } iframe { position:static; width:100vw; height:380px; margin-left:calc(50% - 50vw); }
     .rx .txt { padding:56px 0 0; } .rx .pic { margin-top:0; max-width:320px; }
     section { padding:60px 0; }
   }
@@ -206,32 +218,32 @@
     .ask .row { flex-direction:column; }
     .ask input { flex:none; }
     .track a { width:172px; height:94px; } .track img { max-width:128px; max-height:62px; } .track b { font-size:1.4rem; } .track li { margin-right:12px; } .wall { gap:8px; }
-    .facts .wrap, .tiles { grid-template-columns:minmax(0,1fr); }
-    .facts .wrap { gap:16px; } .tiles { gap:12px; }
-    .tile { padding:14px 16px; } .tile svg { width:68px; height:68px; }
-    iframe { min-height:330px; }
-    .bar { position:fixed; inset:auto 0 0; display:grid; grid-template-columns:repeat(3,1fr); background:#fff; border-top:1px solid var(--line); z-index:5; }
+    .facts .wrap { grid-template-columns:1fr 1fr; gap:20px; } .facts .wrap > :first-child { grid-column:1/-1; } .facts b { font-size:1.25rem; }
+    .shelf { grid-template-columns:1fr 1fr; padding:8px 8px 0; margin-inline:-8px; } .shelf svg { width:86%; margin-top:24px; } .tag { padding:10px 12px 14px; } .tag h3 { font-size:1.06rem; } .tag > span { font-size:.92rem; }
+    footer { padding-bottom:40px; } .score > b { font-size:3.6rem; } .base { justify-content:center; text-align:center; flex-direction:column; }
+    .bar { position:fixed; inset:auto 0 0; padding-bottom:env(safe-area-inset-bottom); display:grid; grid-template-columns:repeat(3,1fr); background:#fff; border-top:1px solid var(--line); z-index:5; }
     .bar a { padding:18px 4px; text-align:center; font-weight:700; text-decoration:none; }
     .bar a:nth-child(2) { background:var(--green); color:#fff; }
   }
-  @media (prefers-reduced-motion:reduce) { .track, .now::before, .photos img, .copy > * { animation:none !important; } .photos picture:first-child img { opacity:1; } .track { width:auto; padding-inline:20px; } .track ul { flex-wrap:wrap; justify-content:center; } .track ul + ul, .pause { display:none; } .tile svg, .track a { transition:none; } html { scroll-behavior:auto; } .tile { transition:none; } .tile:hover { transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .track, .now::before, .photos img, .copy > * { animation:none !important; } .photos picture:first-child img { opacity:1; } .track { width:auto; padding-inline:20px; } .track ul { flex-wrap:wrap; justify-content:center; } .track ul + ul, .pause { display:none; } .track { padding-block:6px; } .track ul { gap:18px; padding:0; } .track li { margin:0; } .track a { max-width:42vw; } *, *::before, *::after, details::details-content { transition:none !important; } html { scroll-behavior:auto; } .shelf a:hover svg { transform:none; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hcg" gradientUnits="userSpaceOnUse" x1="400" y1="285" x2="440" y2="560"><stop offset="0" stop-color="#94c93d"/><stop offset=".45" stop-color="#4fb98d"/><stop offset=".72" stop-color="#27b3c4"/><stop offset="1" stop-color="#00aeef"/></linearGradient><symbol id="hc" viewBox="285 135 475 445"><path fill="#00aeef" d="M472 143H588Q607 143 607 162V277H731Q750 277 750 296V411Q750 430 731 430H634Q616 430 606 414C577 364 537 318 487 295Q453 279 453 246V162Q453 143 472 143Z"/><path fill="url(#hcg)" d="M301 285C400 281 478 299 540 362C592 414 615 452 615 502V543Q615 571 587 571H483Q455 571 455 543V459Q455 450 463 453Q474 459 474 477V543Q474 551 482 551H583Q595 551 595 539V492C595 455 566 437 512 435C455 433 424 437 386 420C322 391 291 335 294 294Z"/><path fill="#fff" d="M292 285C338 342 392 373 466 379C388 384 334 354 290 294Z"/></symbol></defs></svg>
 
-<div class="hero">
-
-  <div class="wrap">
-    <header class="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top"><div class="wrap">
       <a class="brand" href="#main">
         <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><use href="#hc" x="5" y="5" width="38" height="38"/></svg>
         Health Care Pharmacy
       </a>
       <nav aria-label="Main"><a href="#need">Medicines</a><a href="#prescription">Prescription</a><a href="#visit">Find us</a><a href="#reviews">Reviews</a></nav>
       <a class="tel" href="tel:+923067426666">0306 7426666</a>
-    </header>
+    </div></header>
 
+<div class="hero">
+
+  <div class="wrap">
     <main class="scene" id="main">
       <div class="copy">
         <p class="now" id="now">Open now, 24 hours a day</p>
@@ -258,7 +270,7 @@
 
 <div class="facts">
   <div class="wrap">
-    <div><b>Open 24 hours</b>Every day of the week</div>
+    <div><b>Open 24 hours</b><span class="hours" id="hours" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>All 24 hours, every day. Yellow is the time now.</div>
     <div><b>5.0 on Google</b><a href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read our 19 reviews</a></div>
     <div><b>Near the station</b>Corner of Street No. 14</div>
   </div>
@@ -268,14 +280,29 @@
   <div class="wrap">
     <h2>Tell us what you need</h2>
     <p class="lead">Tap one to message us on WhatsApp. We will tell you what is in stock and what it costs.</p>
-    <div class="tiles">
-      <a class="tile" style="--c:#e6f4ec" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20prescription%20medicines."><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="22" y="22" width="40" height="54" rx="7" fill="#e58a2b"/><rect x="17" y="10" width="50" height="16" rx="4" fill="#fff"/><path d="M26 10v16M35 10v16M44 10v16M53 10v16" stroke="#cbd8e2" stroke-width="2"/><rect x="22" y="36" width="40" height="26" fill="#fff"/><path d="M28 44h28M28 52h18" stroke="#087a4a" stroke-width="4"/></svg><div><h3>Prescription medicines</h3><span>Ask by name and strength</span></div></a>
-      <a class="tile" style="--c:#e7f0fa" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20fever%2C%20cold%20or%20pain%20medicine."><svg viewBox="0 0 84 84" aria-hidden="true"><g transform="rotate(-14 42 42)"><rect x="12" y="20" width="60" height="44" rx="7" fill="#9fb3c6"/><g fill="#fff"><circle cx="25" cy="33" r="7"/><circle cx="42" cy="33" r="7"/><circle cx="59" cy="33" r="7"/><circle cx="25" cy="51" r="7"/><circle cx="42" cy="51" r="7"/></g><circle cx="59" cy="51" r="7" fill="#7d93a8"/></g></svg><div><h3>Fever, cold and pain</h3><span>Tablets and syrups</span></div></a>
-      <a class="tile" style="--c:#fdeeee" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20baby%20care%20products."><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M36 16q0-8 6-8t6 8v6H36z" fill="#e9a27b"/><rect x="28" y="20" width="28" height="10" rx="3" fill="#e2574c"/><rect x="25" y="30" width="34" height="46" rx="10" fill="#fff"/><path d="M25 48h34v18a10 10 0 0 1-10 10H35a10 10 0 0 1-10-10z" fill="#fbe3b8"/><path d="M50 40h9M50 50h9M50 60h9" stroke="#e2574c" stroke-width="3"/></svg><div><h3>Baby care</h3><span>Milk, diapers and more</span></div></a>
-      <a class="tile" style="--c:#fdf4dc" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20diabetes%20or%20blood%20pressure%20supplies."><svg viewBox="0 0 84 84" aria-hidden="true"><rect x="20" y="10" width="44" height="58" rx="14" fill="#1769b5"/><rect x="27" y="19" width="30" height="24" rx="4" fill="#dff1e6"/><path d="M31 32h5l3-7 5 12 3-5h6" fill="none" stroke="#087a4a" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="54" r="6" fill="#fff"/><rect x="37" y="68" width="10" height="12" fill="#fff"/><rect x="39" y="74" width="6" height="6" fill="#e2574c"/></svg><div><h3>Diabetes and BP</h3><span>Strips, meters, medicine</span></div></a>
-      <a class="tile" style="--c:#f0edf8" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20skin%20or%20personal%20care%20products."><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M20 12h26l-3 48H23z" fill="#fff"/><rect x="23" y="60" width="20" height="14" rx="3" fill="#7b63b8"/><path d="M27 24h12M28 32h10" stroke="#7b63b8" stroke-width="3"/><rect x="48" y="46" width="28" height="28" rx="6" fill="#b9a8e0"/><rect x="46" y="38" width="32" height="12" rx="4" fill="#7b63b8"/></svg><div><h3>Skin and personal care</h3><span>Creams, soaps, shampoo</span></div></a>
-      <a class="tile" style="--c:#e4f3f5" href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20first%20aid%20items."><svg viewBox="0 0 84 84" aria-hidden="true"><path d="M30 26v-8q0-5 5-5h14q5 0 5 5v8" fill="none" stroke="#24384f" stroke-width="5"/><rect x="10" y="25" width="64" height="46" rx="8" fill="#e2574c"/><circle cx="42" cy="48" r="16" fill="#fff"/><path d="M38 38h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#e2574c"/></svg><div><h3>First aid</h3><span>Bandages and antiseptic</span></div></a>
+    <div class="shelf">
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20prescription%20medicines."><svg viewBox="0 0 208 150" aria-hidden="true"><rect x="34" y="40" width="74" height="110" rx="3" fill="#fff"/><path d="M34 40l9-8 9 8 10-8 9 8 10-8 9 8 9-8 9 8v10H34z" fill="#dfe8ee"/><path d="M62 74h18v14h14v18H80v14H62v-14H48V88h14z" fill="#087a4a"/><rect x="116" y="70" width="52" height="80" rx="9" fill="#e58a2b"/><path d="M158 70h1a9 9 0 0 1 9 9v62a9 9 0 0 1-9 9h-1z" fill="#c46f17"/><rect x="111" y="50" width="62" height="22" rx="5" fill="#fff"/><path d="M122 50v22M133 50v22M144 50v22M155 50v22" stroke="#cbd8e2" stroke-width="3"/><rect x="116" y="88" width="52" height="40" fill="#fff"/><path d="M124 99h36M124 109h26M124 119h31" stroke="#1769b5" stroke-width="4"/></svg><span class="tag"><h3>Prescription medicines</h3><span>Ask by name and strength</span></span></a>
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20fever%2C%20cold%20or%20pain%20medicine."><svg viewBox="0 0 208 150" aria-hidden="true"><rect x="26" y="64" width="60" height="86" rx="3" fill="#1769b5"/><rect x="26" y="88" width="60" height="30" fill="#fff"/><path d="M35 99h42M35 108h28" stroke="#1769b5" stroke-width="4"/><path d="M104 62h28v10q12 6 12 20v50q0 8-8 8h-36q-8 0-8-8V92q0-14 12-20z" fill="#8c2f39"/><rect x="100" y="44" width="36" height="20" rx="4" fill="#fff"/><rect x="92" y="98" width="52" height="32" fill="#fff"/><path d="M100 109h36M100 119h24" stroke="#8c2f39" stroke-width="4"/><g transform="rotate(12 172 150)"><rect x="150" y="82" width="36" height="68" rx="5" fill="#a9bccd"/><g fill="#fff"><circle cx="160" cy="94" r="5.500"/><circle cx="176" cy="94" r="5.500"/><circle cx="160" cy="109" r="5.500"/><circle cx="176" cy="109" r="5.500"/><circle cx="160" cy="124" r="5.500"/><circle cx="176" cy="124" r="5.500"/><circle cx="160" cy="139" r="5.500"/></g><circle cx="176" cy="139" r="5.500" fill="#7d93a8"/></g></svg><span class="tag"><h3>Fever, cold and pain</h3><span>Tablets and syrups</span></span></a>
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20baby%20care%20products."><svg viewBox="0 0 208 150" aria-hidden="true"><rect x="18" y="78" width="74" height="72" rx="10" fill="#58b7c9"/><rect x="18" y="98" width="74" height="34" fill="#fff"/><path d="M36 106h38l-5 12q-14 8-28 0z" fill="#58b7c9"/><path d="M121 40q0-12 8-12t8 12v10h-16z" fill="#e9a27b"/><rect x="109" y="48" width="40" height="13" rx="4" fill="#e2574c"/><rect x="106" y="61" width="46" height="89" rx="13" fill="#fff"/><path d="M106 92h46v45a13 13 0 0 1-13 13h-20a13 13 0 0 1-13-13z" fill="#fbe3b8"/><path d="M140 78h12M140 94h12M140 110h12M140 126h12" stroke="#e2574c" stroke-width="3"/><rect x="160" y="104" width="30" height="46" rx="4" fill="#f0b73a"/><rect x="158" y="96" width="34" height="11" rx="3" fill="#fff"/></svg><span class="tag"><h3>Baby care</h3><span>Milk, diapers and more</span></span></a>
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20diabetes%20or%20blood%20pressure%20supplies."><svg viewBox="0 0 208 150" aria-hidden="true"><rect x="24" y="48" width="62" height="102" rx="18" fill="#1769b5"/><rect x="33" y="60" width="44" height="38" rx="5" fill="#dff1e6"/><path d="M38 80h8l4-11 7 19 5-8h10" fill="none" stroke="#087a4a" stroke-width="4" stroke-linejoin="round"/><circle cx="55" cy="121" r="10" fill="#fff"/><rect x="100" y="92" width="32" height="58" rx="5" fill="#fff"/><rect x="97" y="80" width="38" height="15" rx="4" fill="#24384f"/><rect x="100" y="108" width="32" height="22" fill="#12a064"/><circle cx="168" cy="112" r="25" fill="#24384f"/><circle cx="168" cy="112" r="18" fill="#fff"/><path d="M168 112l9-11" stroke="#e2574c" stroke-width="4" stroke-linecap="round"/><path d="M150 150h36l-5-14h-26z" fill="#24384f"/></svg><span class="tag"><h3>Diabetes and BP</h3><span>Strips, meters, medicine</span></span></a>
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20skin%20or%20personal%20care%20products."><svg viewBox="0 0 208 150" aria-hidden="true"><path d="M34 56h42l-5 76H39z" fill="#fff"/><path d="M45 74h20M46 84h14" stroke="#7b63b8" stroke-width="4"/><rect x="37" y="130" width="36" height="20" rx="4" fill="#7b63b8"/><path d="M104 52h-16v-8h26v22h-10z" fill="#24384f"/><rect x="90" y="66" width="38" height="12" rx="3" fill="#24384f"/><rect x="84" y="78" width="50" height="72" rx="11" fill="#f2a7b5"/><rect x="84" y="98" width="50" height="30" fill="#fff"/><path d="M93 109h32M93 118h20" stroke="#d1667b" stroke-width="4"/><rect x="144" y="114" width="46" height="36" rx="8" fill="#b9a8e0"/><rect x="141" y="100" width="52" height="17" rx="5" fill="#7b63b8"/></svg><span class="tag"><h3>Skin and personal care</h3><span>Creams, soaps, shampoo</span></span></a>
+      <a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20first%20aid%20items."><svg viewBox="0 0 208 150" aria-hidden="true"><path d="M52 72V60q0-8 8-8h28q8 0 8 8v12" fill="none" stroke="#24384f" stroke-width="7"/><rect x="18" y="70" width="112" height="80" rx="11" fill="#e2574c"/><circle cx="74" cy="110" r="27" fill="#fff"/><path d="M67 92h14v11h11v14H81v11H67v-11H56v-14h11z" fill="#e2574c"/><rect x="140" y="110" width="50" height="40" rx="6" fill="#fff"/><ellipse cx="146" cy="130" rx="9" ry="20" fill="#dfe8ee"/><ellipse cx="146" cy="130" rx="3.500" ry="8" fill="#b4c4d1"/><rect x="152" y="72" width="28" height="38" rx="5" fill="#a65a1e"/><rect x="158" y="60" width="16" height="13" rx="3" fill="#fff"/><rect x="152" y="84" width="28" height="15" fill="#fff"/></svg><span class="tag"><h3>First aid</h3><span>Bandages and antiseptic</span></span></a>
     </div>
+  </div>
+</section>
+
+<section class="rx" id="prescription">
+  <div class="wrap">
+    <div class="txt">
+      <h2>Have a prescription? Send us a photo.</h2>
+      <ol class="steps"><li>Take a clear picture of the whole page.</li><li>Send it to us on WhatsApp.</li><li>We reply with what we have and the price.</li></ol>
+      <a class="btn" href="https://wa.me/923067426666?text=Hello%2C%20I%20am%20sending%20a%20photo%20of%20my%20prescription.%20Please%20tell%20me%20what%20is%20available."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg>Send prescription</a>
+      <small>Please bring the original prescription when you collect your medicine.</small>
+    </div>
+    <svg class="pic" viewBox="0 0 400 330" aria-hidden="true">
+      <g transform="rotate(-7 130 200)"><rect x="24" y="52" width="210" height="300" rx="6" fill="#fff"/><rect x="24" y="52" width="210" height="44" rx="6" fill="#1fa56c"/><path d="M42 74h90" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="42" y="146" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1769b5">Rx</text><path d="M44 176q12-12 22 0t22 0 22 0 22 0h44M44 206q10-10 20 0t20 0 20 0h60M44 236q12-12 22 0t22 0h50M44 266q10-10 20 0t20 0 20 0h30" fill="none" stroke="#6d8196" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="rotate(6 290 200)"><rect x="196" y="36" width="168" height="330" rx="24" fill="#050f1f"/><rect x="205" y="46" width="150" height="320" rx="16" fill="#e8f1ea"/><path d="M205 62a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v26H205z" fill="#087a4a"/><circle cx="226" cy="68" r="10" fill="#fff"/><path d="M244 68h70" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="pop"><rect x="244" y="104" width="100" height="112" rx="10" fill="#c9eed5"/><rect x="252" y="112" width="84" height="84" rx="5" fill="#fff"/><text x="260" y="138" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#1769b5">Rx</text><path d="M260 152h60M260 164h48M260 176h56" stroke="#8ea1b4" stroke-width="4" stroke-linecap="round"/></g><g class="pop"><rect x="216" y="230" width="106" height="52" rx="10" fill="#fff"/><path d="M228 248h78M228 264h50" stroke="#8ea1b4" stroke-width="5" stroke-linecap="round"/></g></g>
+    </svg>
   </div>
 </section>
 
@@ -292,31 +319,17 @@
   <div class="wrap"><p class="also"><b>Also ask us about</b> Getz Pharma, Searle, Haleon, Novartis, Novo Nordisk, Bayer and Lucky Core.</p></div>
 </section>
 
-<section class="rx" id="prescription">
-  <div class="wrap">
-    <div class="txt">
-      <h2>Have a prescription? Send us a photo.</h2>
-      <p class="lead">Take a clear picture of the whole page and send it on WhatsApp. We will reply with what we have and the price.</p>
-      <a class="btn" href="https://wa.me/923067426666?text=Hello%2C%20I%20am%20sending%20a%20photo%20of%20my%20prescription.%20Please%20tell%20me%20what%20is%20available."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg>Send prescription</a>
-      <small>Please bring the original prescription when you collect your medicine.</small>
-    </div>
-    <svg class="pic" viewBox="0 0 400 330" aria-hidden="true">
-      <g transform="rotate(-7 130 200)"><rect x="24" y="52" width="210" height="300" rx="6" fill="#fff"/><rect x="24" y="52" width="210" height="44" rx="6" fill="#1fa56c"/><path d="M42 74h90" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="42" y="146" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1769b5">Rx</text><path d="M44 176q12-12 22 0t22 0 22 0 22 0h44M44 206q10-10 20 0t20 0 20 0h60M44 236q12-12 22 0t22 0h50M44 266q10-10 20 0t20 0 20 0h30" fill="none" stroke="#6d8196" stroke-width="4" stroke-linecap="round"/></g>
-      <g transform="rotate(6 290 200)"><rect x="196" y="36" width="168" height="330" rx="24" fill="#050f1f"/><rect x="205" y="46" width="150" height="320" rx="16" fill="#e8f1ea"/><path d="M205 62a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v26H205z" fill="#087a4a"/><circle cx="226" cy="68" r="10" fill="#fff"/><path d="M244 68h70" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="pop"><rect x="244" y="104" width="100" height="112" rx="10" fill="#c9eed5"/><rect x="252" y="112" width="84" height="84" rx="5" fill="#fff"/><text x="260" y="138" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#1769b5">Rx</text><path d="M260 152h60M260 164h48M260 176h56" stroke="#8ea1b4" stroke-width="4" stroke-linecap="round"/></g><g class="pop"><rect x="216" y="230" width="106" height="52" rx="10" fill="#fff"/><path d="M228 248h78M228 264h50" stroke="#8ea1b4" stroke-width="5" stroke-linecap="round"/></g></g>
-    </svg>
-  </div>
-</section>
-
-<section id="visit">
+<section class="place" id="visit">
   <div class="wrap visit">
     <div>
       <h2>Find us near the railway station</h2>
+      <img class="front" src="photos/front-900.webp" width="900" height="415" loading="lazy" alt="The glass front of Health Care Pharmacy">
       <dl>
         <div><dt>Address</dt><dd>Corner of Street No. 14, near Railway Station, Mohalla Rehmania, Mian Channu 58000</dd></div>
         <div><dt>Hours</dt><dd>Open 24 hours, every day</dd></div>
         <div><dt>Phone and WhatsApp</dt><dd><a href="tel:+923067426666">0306 7426666</a></dd></div>
       </dl>
-      <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Health%20Care%20Pharmacy%20Mian%20Channu&amp;destination_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Get directions</a>
+      <div class="acts"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Health%20Care%20Pharmacy%20Mian%20Channu&amp;destination_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Get directions</a><a class="btn line" href="tel:+923067426666">Call us</a></div>
     </div>
     <iframe title="Map showing Health Care Pharmacy in Mian Channu" loading="lazy" src="https://www.google.com/maps?cid=9486445863683958872&amp;output=embed"></iframe>
   </div>
@@ -324,7 +337,7 @@
 
 <section class="review" id="reviews">
   <div class="wrap">
-    <div class="rhead"><h2>5.0 from 19 Google reviews</h2><div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read all reviews</a><a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a review</a></div></div>
+    <div class="rhead"><div class="score"><b>5.0</b><div><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><h2>from 19 Google reviews</h2></div></div><div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read all reviews</a><a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a review</a></div></div>
     <div class="cards">
       <a class="card" target="_blank" rel="noopener" aria-label="Open khawar shahbaz's review on Google" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWVJuWTBVR1pmT1ZoYVkydDFPVEpQYW0xaFRFRRAB!2m1!1s0x0:0x83a6a0406ddb2858"><figure><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><blockquote>Most reliable and trusted pharmacy in mian channu</blockquote><figcaption>- khawar shahbaz</figcaption></figure></a>
       <a class="card" target="_blank" rel="noopener" aria-label="Open Azeem Azeemkhilji's review on Google" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1ck56QXRaM3BxVTI5cmIwdDVWbFl0TUZOMVVrRRAB!2m1!1s0x0:0x83a6a0406ddb2858"><figure><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><blockquote>Very good experience</blockquote><figcaption>- Azeem Azeemkhilji</figcaption></figure></a>
@@ -348,12 +361,12 @@
 
 <footer>
   <div class="wrap">
-    <div>
+    <p class="ur" lang="ur" dir="rtl">میاں چنوں میں 24 گھنٹے کھلی فارمیسی</p>
+    <div class="acts"><a class="btn" href="https://wa.me/923067426666"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg>WhatsApp us</a><a class="btn ghost" href="tel:+923067426666">Call 0306 7426666</a></div>
+    <div class="base">
       <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><use href="#hc" x="5" y="5" width="38" height="38"/></svg>Health Care Pharmacy</div>
       <p>Corner of Street No. 14, near Railway Station, Mohalla Rehmania, Mian Channu 58000</p>
-      <p><a href="tel:+923067426666">0306 7426666</a></p>
     </div>
-    <p class="ur" lang="ur" dir="rtl">میاں چنوں میں 24 گھنٹے کھلی فارمیسی</p>
   </div>
 </footer>
 
@@ -372,14 +385,20 @@
     var seen = new IntersectionObserver(function (list) {
       list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } });
     }, { threshold: .15 });
-    document.querySelectorAll('section h2, section .lead, .tile, .wall, .rx .btn, .pic, .visit dl, .visit iframe, .card, details').forEach(function (el) {
+    document.querySelectorAll('section h2, section .lead, .steps li, .wall, .rx .btn, .pic, .visit dl, .front, .card, details').forEach(function (el) {
       var i = [].indexOf.call(el.parentNode.children, el);
-      if (el.matches('.tile, .card, details')) el.style.setProperty('--d', i * .08 + 's');
+      if (el.matches('.steps li, .card, details')) el.style.setProperty('--d', i * .08 + 's');
       el.classList.add('rv'); seen.observe(el);
     });
+    document.querySelectorAll('.shelf a').forEach(function (el, i) { el.style.setProperty('--d', i % 3 * .12 + 's'); seen.observe(el); });
   }
   var t = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' }).format(new Date());
   document.getElementById('now').textContent = 'It is ' + t + ' and we are open';
+  var hour = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+  document.getElementById('hours').children[hour].className = 'on';
+  var head = document.getElementById('top');
+  function solid() { head.classList.toggle('solid', scrollY > 30); }
+  addEventListener('scroll', solid, { passive: true }); solid();
   document.getElementById('pause').addEventListener('click', function () {
     var still = document.getElementById('wall').classList.toggle('still');
     this.textContent = still ? 'Play' : 'Pause';
