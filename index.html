@@ -11,7 +11,7 @@
 <meta property="og:title" content="Health Care Pharmacy, Mian Channu">
 <meta property="og:description" content="Open 24 hours near the railway station, Mohalla Rehmania. Call or WhatsApp 0306 7426666.">
 <meta property="og:url" content="https://saheriqbaldev-prog.github.io/health-care-pharmacy/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23087a4a'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22285%20120%20475%20475%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22hcg%22%20gradientUnits%3D%22userSpaceOnUse%22%20x1%3D%22400%22%20y1%3D%22285%22%20x2%3D%22440%22%20y2%3D%22560%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2394c93d%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%234fb98d%22%2F%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%2327b3c4%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300aeef%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22%2300aeef%22%20d%3D%22M472%20143H588Q607%20143%20607%20162V277H731Q750%20277%20750%20296V411Q750%20430%20731%20430H634Q616%20430%20606%20414C577%20364%20537%20318%20487%20295Q453%20279%20453%20246V162Q453%20143%20472%20143Z%22%2F%3E%3Cpath%20fill%3D%22url(%23hcg)%22%20d%3D%22M301%20285C400%20281%20478%20299%20540%20362C592%20414%20615%20452%20615%20502V543Q615%20571%20587%20571H483Q455%20571%20455%20543V459Q455%20450%20463%20453Q474%20459%20474%20477V543Q474%20551%20482%20551H583Q595%20551%20595%20539V492C595%20455%20566%20437%20512%20435C455%20433%20424%20437%20386%20420C322%20391%20291%20335%20294%20294Z%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M292%20285C338%20342%20392%20373%20466%20379C388%20384%20334%20354%20290%20294Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@600&display=swap">
@@ -23,6 +23,7 @@
   "name": "Health Care Pharmacy",
   "url": "https://saheriqbaldev-prog.github.io/health-care-pharmacy/",
   "telephone": "+923067426666",
+  "logo": "https://saheriqbaldev-prog.github.io/health-care-pharmacy/logo.svg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Corner of Street No. 14, near Railway Station, Mohalla Rehmania",
@@ -42,17 +43,9 @@
   }
 }
 </script>
-<script>
-  // The hero follows the real time in Mian Channu: day sky or night sky.
-  (function () {
-    var h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
-    document.documentElement.className = h >= 6 && h < 18 ? 'day' : 'night';
-  })();
-</script>
 <style>
   :root { --green:#087a4a; --green-d:#055a36; --blue:#1769b5; --navy:#0d2444; --ink:#14263b; --muted:#506177; --line:#d9e2ea; --mint:#e9f5ef; --lamp:#ffd36b; }
-  .night { --sky:linear-gradient(#0a1b36,#173a66 78%,#24517f); --on:#fff; --on2:#c9d9ec; --ground:#0a1a30; --wall:#7f93ad; --wall2:#6b809c; --far:#122c50; --star:1; --btnline:#7f9cc0; }
-  .day   { --sky:linear-gradient(#a9d8f7,#d9effb 75%,#f1f9fd); --on:#10294a; --on2:#2d4968; --ground:#c3cdd5; --wall:#f3f1ea; --wall2:#dfdcd1; --far:#b5d5e8; --star:0; --btnline:#5b7fa3; }
+  .night { --on:#fff; --on2:#d3e0ef; --btnline:#a9bfd9; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:20px; }
   body { margin:0; color:var(--ink); background:#fff; font:17px/1.6 Figtree,"Segoe UI",Roboto,Arial,sans-serif; }
@@ -67,22 +60,25 @@
 
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:52px; padding:0 24px; border:0; border-radius:12px; font:700 1rem Figtree,"Segoe UI",sans-serif; text-decoration:none; cursor:pointer; background:var(--green); color:#fff; transition:background .15s; }
   .btn:hover { background:var(--green-d); }
-  .btn svg { width:20px; height:20px; flex:none; }
+  .btn svg { width:20px; height:20px; flex:none; transition:transform .25s; } .btn:hover svg { transform:rotate(-12deg) scale(1.15); } .btn:active { transform:scale(.97); }
 
   /* hero */
-  .hero { background:var(--sky); color:var(--on); position:relative; overflow:hidden; }
-  .stars { position:absolute; inset:0 0 30%; width:100%; height:70%; opacity:var(--star); }
-  .far { position:absolute; bottom:56px; left:0; width:100%; height:150px; fill:var(--far); }
-  .ground { position:absolute; inset:auto 0 0; height:57px; background:var(--ground); }
+  .hero { background:var(--navy); color:var(--on); position:relative; overflow:hidden; isolation:isolate; }
+  .photos { position:absolute; inset:0; z-index:-1; }
+  .photos img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:60% 50%; opacity:0; animation:show 21s infinite; }
+  .photos picture:nth-child(2) img { animation-delay:5.7s; } .photos picture:nth-child(3) img { animation-delay:12.7s; }
+  @keyframes show { 0% { opacity:0; transform:scale(1); } 6%, 33% { opacity:1; } 40% { opacity:0; transform:scale(1.05); } 100% { opacity:0; } }
+  .photos picture:first-child img { animation-delay:-1.3s; object-position:100% 0; transform-origin:100% 0; }
+  .photos::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(13,36,68,.82),rgba(13,36,68,0) 130px),linear-gradient(90deg,rgba(13,36,68,.98),rgba(13,36,68,.94) 36%,rgba(13,36,68,.12) 60%,rgba(13,36,68,.05)); }
   .top { position:relative; display:flex; align-items:center; gap:30px; padding:22px 0; }
   .brand { display:flex; align-items:center; gap:11px; margin-right:auto; color:inherit; text-decoration:none; font:800 1.2rem "Bricolage Grotesque",Figtree,sans-serif; }
-  .brand svg { width:38px; height:38px; }
+  .brand svg { width:50px; height:50px; }
   .top nav { display:flex; gap:28px; }
   .top nav a, .top .tel { color:inherit; text-decoration:none; font-weight:600; }
   .top nav a:hover { text-decoration:underline; text-underline-offset:6px; }
   .top .tel { border:2px solid var(--btnline); border-radius:10px; padding:8px 16px; white-space:nowrap; }
-  .scene { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:40px; align-items:end; }
-  .copy { padding:46px 0 112px; }
+  .scene { position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:40px; }
+  .copy { padding:46px 0 84px; }
   .now { font-weight:600; color:var(--on2); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
   .now::before { content:""; width:11px; height:11px; border-radius:50%; background:#1fc77a; flex:none; }
   h1 { font-size:clamp(2.6rem,5.4vw,4.3rem); font-weight:800; }
@@ -93,7 +89,6 @@
   .ask .row { display:flex; gap:10px; }
   .ask input { flex:1; min-width:0; min-height:52px; border:2px solid #b9c7d4; border-radius:12px; padding:0 15px; font:400 1.05rem Figtree,"Segoe UI",sans-serif; color:var(--ink); }
   .ask input::placeholder { color:#66778a; }
-  .shop { display:block; width:100%; height:auto; margin-bottom:22px; }
 
   /* facts */
   .facts { background:var(--green); color:#fff; }
@@ -108,6 +103,37 @@
   .tile svg { width:84px; height:84px; flex:none; }
   .tile h3 { font-size:1.22rem; font-weight:600; line-height:1.2; }
   .tile span { display:block; margin-top:6px; font-size:.97rem; color:#41546a; }
+
+  /* companies */
+  .brands { background:var(--mint); overflow:hidden; }
+  .bhead { display:flex; justify-content:space-between; align-items:end; gap:24px; flex-wrap:wrap; }
+  .pause { min-height:44px; padding:0 18px; border:0; border-radius:10px; background:#fff; color:var(--green); font:700 1rem Figtree,"Segoe UI",sans-serif; cursor:pointer; }
+  .wall { margin:32px 0 26px; display:grid; gap:18px; }
+  .track { display:flex; width:max-content; animation:slide 44s linear infinite; }
+  .track.back { animation-direction:reverse; animation-duration:50s; }
+  .wall:hover .track, .wall:focus-within .track, .wall.still .track { animation-play-state:paused; }
+  @keyframes slide { to { transform:translateX(-33.3333%); } }
+  .track ul { list-style:none; display:flex; margin:0; padding:6px 0; }
+  .track li { margin-right:18px; }
+  .track a { display:flex; flex-direction:column; justify-content:center; align-items:center; width:224px; height:116px; border-radius:20px; background:#fff; text-decoration:none; transition:transform .2s, box-shadow .2s; }
+  .track b { font:800 1.75rem/1.2 "Bricolage Grotesque",Figtree,sans-serif; letter-spacing:-.025em; color:var(--b); transition:color .2s; }
+  .track span { font-size:.95rem; color:var(--muted); transition:color .2s; }
+  .track img { max-width:156px; max-height:76px; object-fit:contain; }
+  .track img[src*=marhaba] { width:134px; height:90px; max-height:90px; object-fit:cover; }
+  .track a:hover, .track a:focus-visible { transform:translateY(-5px) scale(1.04); box-shadow:0 0 0 3px var(--green); }
+  .also { color:var(--muted); } .also b { color:var(--ink); }
+
+  /* small motion */
+  .now::before { animation:pulse 2.4s ease-out infinite; }
+  @keyframes pulse { from { box-shadow:0 0 0 0 rgba(31,199,122,.6); } 70%, to { box-shadow:0 0 0 12px rgba(31,199,122,0); } }
+  .tile svg { transition:transform .25s; } .tile:hover svg { transform:rotate(-7deg) scale(1.1); }
+
+  .copy > * { animation:rise .7s cubic-bezier(.2,.7,.2,1) backwards; } .copy > :nth-child(2) { animation-delay:.1s; } .copy > :nth-child(3) { animation-delay:.2s; } .copy > :nth-child(4) { animation-delay:.3s; }
+  @keyframes rise { from { opacity:0; transform:translateY(28px); } }
+  .js .rv { opacity:0; translate:0 34px; transition:opacity .6s, translate .7s cubic-bezier(.2,.7,.2,1), transform .18s; transition-delay:var(--d,0s); } .js .rv.in { opacity:1; translate:0 0; }
+  .js .pic .pop { opacity:0; transform:translateY(24px) scale(.9); transform-box:fill-box; transform-origin:100% 100%; transition:opacity .4s .7s, transform .5s .7s cubic-bezier(.2,.9,.3,1.2); } .js .pic .pop + .pop { transition-delay:1.5s; transform-origin:0 100%; } .js .pic.in .pop { opacity:1; transform:none; }
+  .card { transition:transform .2s; } .card:hover { transform:translateY(-4px); }
+  .cards { padding-top:6px; }
 
   /* prescription */
   .rx { background:var(--navy); color:#fff; padding:0; overflow:hidden; }
@@ -132,15 +158,19 @@
   summary { font-weight:700; font-size:1.1rem; cursor:pointer; }
   details p { margin-top:10px; color:#41546a; max-width:60ch; }
 
-  .review { background:#fff8e6; padding:26px 0; }
-  .review .wrap { display:grid; grid-template-columns:auto 1fr auto; gap:44px; align-items:center; }
-  .score { display:flex; align-items:center; gap:14px; }
-  .score .num { font:800 3rem/1 "Bricolage Grotesque",Figtree,sans-serif; letter-spacing:-.04em; }
-  .score svg { width:112px; display:block; }
-  .score div p { font-size:.97rem; line-height:1.4; margin-top:3px; }
-  figure { margin:0; }
-  blockquote { margin:0; font-weight:600; font-size:1.12rem; line-height:1.4; }
-  figcaption { color:var(--muted); font-size:.97rem; }
+  .review { background:#cfe4ef; padding:38px 0; }
+  .rhead { display:flex; align-items:center; justify-content:space-between; gap:16px 32px; flex-wrap:wrap; margin-bottom:22px; }
+  .rhead h2 { font-size:clamp(1.4rem,2.6vw,1.8rem); }
+  .cards { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(260px,1fr); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .cards::-webkit-scrollbar { display:none; }
+  .card { display:flex; background:#fff; border-radius:28px; padding:26px 22px; color:var(--ink); text-decoration:none; scroll-snap-align:start; }
+  .card:hover { background:#f3fbf7; }
+  .card:hover figcaption { text-decoration:underline; }
+  .card:focus-visible { outline-offset:-4px; }
+  .cards figure { margin:0; flex:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .cards svg { width:128px; flex:none; }
+  blockquote { margin:12px 0 16px; font-weight:600; font-size:1.06rem; line-height:1.45; text-wrap:balance; }
+  figcaption { margin-top:auto; font-weight:700; }
   .acts { display:flex; flex-wrap:wrap; gap:10px; }
   .acts .btn { min-height:46px; padding:0 18px; }
   .btn.line { background:none; color:var(--green); box-shadow:inset 0 0 0 2px var(--green); }
@@ -152,21 +182,30 @@
   footer .brand { color:#fff; margin-bottom:10px; }
   .ur { font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif; font-size:1.5rem; line-height:2.3; color:#fff; }
 
+  .chat { position:fixed; right:24px; bottom:24px; z-index:5; box-shadow:0 0 0 3px #fff; }
   .bar { display:none; }
+  @media (min-width:901px) and (max-width:1250px) {
+    .photos { inset:94px 0 0 auto; width:52%; overflow:hidden; } .photos picture:nth-child(2) img { object-position:91% 50%; } .photos picture:first-child img { object-position:47% 50%; }
+    .photos::after { background:linear-gradient(90deg,var(--navy),rgba(13,36,68,0) 9%); }
+  }
   @media (max-width:900px) {
-    .top nav, .stars { display:none; }
+    .top nav { display:none; }
+    .hero { display:flow-root; }
+    .photos { position:relative; inset:auto; width:auto; z-index:0; aspect-ratio:16/9; overflow:hidden; } .photos::after { display:none; }
     .scene, .rx .wrap, .visit, .faq .wrap { grid-template-columns:minmax(0,1fr); gap:30px; }
-    .review .wrap { grid-template-columns:minmax(0,1fr); gap:16px; } .review { padding:26px 0; }
-    .copy { padding:26px 0 0; }
+    .review { padding:32px 0; }
+    .copy { padding:26px 0 32px; }
     .tiles { grid-template-columns:repeat(2,1fr); }
     .rx .txt { padding:56px 0 0; } .rx .pic { margin-top:0; max-width:320px; }
     section { padding:60px 0; }
   }
   @media (max-width:620px) {
+    .cards { grid-auto-columns:82%; }
     body { padding-bottom:64px; }
-    .top .tel { display:none; }
+    .top .tel, .chat { display:none; }
     .ask .row { flex-direction:column; }
     .ask input { flex:none; }
+    .track a { width:172px; height:94px; } .track img { max-width:128px; max-height:62px; } .track b { font-size:1.4rem; } .track li { margin-right:12px; } .wall { gap:8px; }
     .facts .wrap, .tiles { grid-template-columns:minmax(0,1fr); }
     .facts .wrap { gap:16px; } .tiles { gap:12px; }
     .tile { padding:14px 16px; } .tile svg { width:68px; height:68px; }
@@ -175,20 +214,18 @@
     .bar a { padding:18px 4px; text-align:center; font-weight:700; text-decoration:none; }
     .bar a:nth-child(2) { background:var(--green); color:#fff; }
   }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .tile { transition:none; } .tile:hover { transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .track, .now::before, .photos img, .copy > * { animation:none !important; } .photos picture:first-child img { opacity:1; } .track { width:auto; padding-inline:20px; } .track ul { flex-wrap:wrap; justify-content:center; } .track ul + ul, .pause { display:none; } .tile svg, .track a { transition:none; } html { scroll-behavior:auto; } .tile { transition:none; } .tile:hover { transform:none; } }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hcg" gradientUnits="userSpaceOnUse" x1="400" y1="285" x2="440" y2="560"><stop offset="0" stop-color="#94c93d"/><stop offset=".45" stop-color="#4fb98d"/><stop offset=".72" stop-color="#27b3c4"/><stop offset="1" stop-color="#00aeef"/></linearGradient><symbol id="hc" viewBox="285 135 475 445"><path fill="#00aeef" d="M472 143H588Q607 143 607 162V277H731Q750 277 750 296V411Q750 430 731 430H634Q616 430 606 414C577 364 537 318 487 295Q453 279 453 246V162Q453 143 472 143Z"/><path fill="url(#hcg)" d="M301 285C400 281 478 299 540 362C592 414 615 452 615 502V543Q615 571 587 571H483Q455 571 455 543V459Q455 450 463 453Q474 459 474 477V543Q474 551 482 551H583Q595 551 595 539V492C595 455 566 437 512 435C455 433 424 437 386 420C322 391 291 335 294 294Z"/><path fill="#fff" d="M292 285C338 342 392 373 466 379C388 384 334 354 290 294Z"/></symbol></defs></svg>
 
 <div class="hero">
-  <svg class="stars" aria-hidden="true" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMin slice"><circle cx="640" cy="304" r="1.0" fill="#fff" opacity="0.48"/><circle cx="1048" cy="176" r="1.1" fill="#fff" opacity="0.80"/><circle cx="1063" cy="179" r="1.5" fill="#fff" opacity="0.73"/><circle cx="1097" cy="80" r="1.1" fill="#fff" opacity="0.77"/><circle cx="1031" cy="18" r="1.5" fill="#fff" opacity="0.63"/><circle cx="1157" cy="266" r="0.8" fill="#fff" opacity="0.66"/><circle cx="1157" cy="227" r="1.5" fill="#fff" opacity="0.70"/><circle cx="1151" cy="300" r="1.1" fill="#fff" opacity="0.55"/><circle cx="1109" cy="110" r="0.9" fill="#fff" opacity="0.53"/><circle cx="880" cy="97" r="1.8" fill="#fff" opacity="0.68"/><circle cx="1048" cy="290" r="0.8" fill="#fff" opacity="0.51"/><circle cx="954" cy="168" r="1.2" fill="#fff" opacity="0.47"/><circle cx="1149" cy="18" r="1.1" fill="#fff" opacity="0.56"/><circle cx="1012" cy="305" r="1.3" fill="#fff" opacity="0.45"/><circle cx="867" cy="94" r="1.1" fill="#fff" opacity="0.60"/><circle cx="826" cy="175" r="1.4" fill="#fff" opacity="0.49"/><circle cx="1148" cy="151" r="1.7" fill="#fff" opacity="0.73"/><circle cx="995" cy="170" r="1.3" fill="#fff" opacity="0.76"/><circle cx="1166" cy="131" r="1.5" fill="#fff" opacity="0.50"/><circle cx="969" cy="116" r="1.1" fill="#fff" opacity="0.58"/><circle cx="1085" cy="290" r="0.8" fill="#fff" opacity="0.84"/><circle cx="684" cy="134" r="0.9" fill="#fff" opacity="0.40"/><circle cx="1198" cy="73" r="1.5" fill="#fff" opacity="0.44"/><circle cx="896" cy="196" r="0.9" fill="#fff" opacity="0.90"/><circle cx="1135" cy="294" r="1.8" fill="#fff" opacity="0.89"/><circle cx="1066" cy="91" r="0.7" fill="#fff" opacity="0.50"/><circle cx="683" cy="1" r="1.4" fill="#fff" opacity="0.49"/><circle cx="1055" cy="161" r="1.5" fill="#fff" opacity="0.49"/><circle cx="1134" cy="78" r="1.1" fill="#fff" opacity="0.89"/><circle cx="706" cy="161" r="0.7" fill="#fff" opacity="0.90"/><circle cx="997" cy="304" r="0.7" fill="#fff" opacity="0.89"/><circle cx="745" cy="320" r="1.4" fill="#fff" opacity="0.76"/><circle cx="789" cy="74" r="1.0" fill="#fff" opacity="0.69"/><circle cx="669" cy="254" r="1.5" fill="#fff" opacity="0.78"/><circle cx="919" cy="11" r="0.8" fill="#fff" opacity="0.90"/><circle cx="713" cy="227" r="1.8" fill="#fff" opacity="0.37"/><circle cx="1135" cy="284" r="1.9" fill="#fff" opacity="0.92"/><circle cx="1068" cy="138" r="1.0" fill="#fff" opacity="0.79"/><circle cx="1134" cy="131" r="1.0" fill="#fff" opacity="0.59"/><circle cx="1137" cy="184" r="1.1" fill="#fff" opacity="0.72"/><circle cx="1052" cy="111" r="1.6" fill="#fff" opacity="0.60"/><circle cx="751" cy="103" r="1.9" fill="#fff" opacity="0.95"/><circle cx="994" cy="288" r="1.8" fill="#fff" opacity="0.47"/><circle cx="1001" cy="45" r="1.3" fill="#fff" opacity="0.68"/><circle cx="1072" cy="312" r="1.3" fill="#fff" opacity="0.46"/><circle cx="900" cy="150" r="30" fill="#fdf0c8"/></svg>
-  <svg class="far" aria-hidden="true" viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 150V80h90V50h70v40h60V30h16V14h30v16h14v60h90V64h110v30h50V44h80v46h70V70h90V36h70v50h60V20h14V6h34v14h12v66h80V58h90v34h60V48h70v50h40v52z"/></svg>
-  <div class="ground"></div>
 
   <div class="wrap">
     <header class="top">
       <a class="brand" href="#main">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#087a4a"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><use href="#hc" x="5" y="5" width="38" height="38"/></svg>
         Health Care Pharmacy
       </a>
       <nav aria-label="Main"><a href="#need">Medicines</a><a href="#prescription">Prescription</a><a href="#visit">Find us</a><a href="#reviews">Reviews</a></nav>
@@ -209,40 +246,13 @@
         </form>
       </div>
 
-      <svg class="shop" viewBox="0 0 640 430" role="img" aria-label="Illustration of the Health Care Pharmacy shopfront with its lights on">
-        <defs>
-          <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffe3a0"/></linearGradient>
-          <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient>
-        </defs>
-        <rect x="40" y="62" width="540" height="333" fill="var(--wall)"/>
-        <rect x="30" y="50" width="560" height="16" rx="2" fill="var(--wall2)"/>
-        <rect x="430" y="14" width="74" height="36" rx="5" fill="var(--wall2)"/>
-        <rect x="40" y="86" width="540" height="78" fill="#087a4a"/>
-        <rect x="40" y="164" width="540" height="7" fill="#055a36"/>
-        <rect x="62" y="101" width="48" height="48" rx="8" fill="#fff"/><path d="M80 109h12v10h10v12H92v10H80v-10H70v-12h10z" fill="#087a4a"/>
-        <text x="128" y="136" fill="#fff" font-family="'Bricolage Grotesque',Figtree,'Segoe UI',sans-serif" font-weight="800" font-size="34" textLength="428" lengthAdjust="spacingAndGlyphs">Health Care Pharmacy</text>
-
-        <rect x="60" y="188" width="312" height="207" fill="#1769b5"/>
-        <rect x="70" y="198" width="292" height="197" fill="url(#lit)"/>
-        <rect x="75" y="216" width="13" height="16" rx="1.5" fill="#7b63b8"/><rect x="91" y="210" width="14" height="22" rx="1.5" fill="#fff"/><rect x="108" y="213" width="16" height="19" rx="1.5" fill="#4a9ad9"/><rect x="127" y="214" width="8" height="18" rx="1.5" fill="#fff"/><rect x="138" y="208" width="10" height="24" rx="1.5" fill="#12a064"/><rect x="151" y="209" width="11" height="23" rx="1.5" fill="#f0a63a"/><rect x="165" y="207" width="9" height="25" rx="1.5" fill="#fff"/><rect x="177" y="205" width="18" height="27" rx="1.5" fill="#4a9ad9"/><rect x="198" y="218" width="19" height="14" rx="1.5" fill="#4a9ad9"/><rect x="220" y="208" width="15" height="24" rx="1.5" fill="#e58a2b"/><rect x="238" y="216" width="8" height="16" rx="1.5" fill="#e2574c"/><rect x="249" y="217" width="9" height="15" rx="1.5" fill="#e2574c"/><rect x="261" y="205" width="15" height="27" rx="1.5" fill="#1769b5"/><rect x="279" y="215" width="9" height="17" rx="1.5" fill="#4a9ad9"/><rect x="291" y="212" width="11" height="20" rx="1.5" fill="#e58a2b"/><rect x="305" y="209" width="13" height="23" rx="1.5" fill="#4a9ad9"/><rect x="321" y="212" width="12" height="20" rx="1.5" fill="#e2574c"/><rect x="336" y="207" width="11" height="25" rx="1.5" fill="#e58a2b"/><rect x="70" y="232" width="292" height="5" fill="#c99a55"/><rect x="75" y="241" width="10" height="27" rx="1.5" fill="#fff"/><rect x="88" y="251" width="9" height="17" rx="1.5" fill="#7b63b8"/><rect x="100" y="253" width="10" height="15" rx="1.5" fill="#12a064"/><rect x="113" y="246" width="15" height="22" rx="1.5" fill="#fff"/><rect x="131" y="253" width="19" height="15" rx="1.5" fill="#f0a63a"/><rect x="153" y="254" width="11" height="14" rx="1.5" fill="#e2574c"/><rect x="167" y="253" width="13" height="15" rx="1.5" fill="#12a064"/><rect x="183" y="243" width="18" height="25" rx="1.5" fill="#4a9ad9"/><rect x="204" y="242" width="13" height="26" rx="1.5" fill="#e58a2b"/><rect x="220" y="245" width="17" height="23" rx="1.5" fill="#7b63b8"/><rect x="240" y="248" width="12" height="20" rx="1.5" fill="#fff"/><rect x="255" y="246" width="13" height="22" rx="1.5" fill="#4a9ad9"/><rect x="271" y="245" width="15" height="23" rx="1.5" fill="#4a9ad9"/><rect x="289" y="242" width="18" height="26" rx="1.5" fill="#e58a2b"/><rect x="310" y="247" width="13" height="21" rx="1.5" fill="#e58a2b"/><rect x="326" y="249" width="19" height="19" rx="1.5" fill="#e2574c"/><rect x="70" y="268" width="292" height="5" fill="#c99a55"/><rect x="75" y="278" width="12" height="26" rx="1.5" fill="#4a9ad9"/><rect x="90" y="277" width="16" height="27" rx="1.5" fill="#fff"/><rect x="109" y="287" width="10" height="17" rx="1.5" fill="#fff"/><rect x="122" y="277" width="9" height="27" rx="1.5" fill="#fff"/><rect x="134" y="280" width="15" height="24" rx="1.5" fill="#fff"/><rect x="152" y="278" width="13" height="26" rx="1.5" fill="#7b63b8"/><rect x="168" y="286" width="18" height="18" rx="1.5" fill="#4a9ad9"/><rect x="189" y="284" width="13" height="20" rx="1.5" fill="#1769b5"/><rect x="205" y="287" width="14" height="17" rx="1.5" fill="#e58a2b"/><rect x="222" y="285" width="17" height="19" rx="1.5" fill="#4a9ad9"/><rect x="242" y="288" width="18" height="16" rx="1.5" fill="#12a064"/><rect x="263" y="290" width="18" height="14" rx="1.5" fill="#1769b5"/><rect x="284" y="290" width="12" height="14" rx="1.5" fill="#4a9ad9"/><rect x="299" y="288" width="18" height="16" rx="1.5" fill="#1769b5"/><rect x="320" y="280" width="18" height="24" rx="1.5" fill="#1769b5"/><rect x="341" y="281" width="9" height="23" rx="1.5" fill="#e2574c"/><rect x="70" y="304" width="292" height="5" fill="#c99a55"/>
-        <g><path d="M182 395v-68q0-26 30-26t30 26v68z" fill="#fff"/><path d="M203 301h18l-9 20z" fill="#79c2a0"/><circle cx="212" cy="278" r="20" fill="#b57a50"/><path d="M191 278q-2-24 21-24t21 24q-6-12-21-12t-21 12z" fill="#2b211c"/></g>
-        <rect x="86" y="338" width="260" height="57" fill="#12a064"/><rect x="80" y="330" width="272" height="11" rx="2" fill="#e8f7ef"/>
-        <rect x="280" y="304" width="38" height="26" rx="3" fill="#24384f"/><rect x="295" y="328" width="8" height="4" fill="#24384f"/>
-        <rect x="106" y="312" width="16" height="18" fill="#fff"/><rect x="106" y="318" width="16" height="6" fill="#e2574c"/><rect x="126" y="306" width="13" height="24" rx="2" fill="#4a9ad9"/>
-
-        <rect x="392" y="188" width="168" height="207" fill="#1769b5"/>
-        <rect x="402" y="198" width="70" height="197" fill="url(#lit)"/><rect x="480" y="198" width="70" height="197" fill="url(#lit)"/>
-        <rect x="407" y="218" width="17" height="22" rx="1.5" fill="#4a9ad9"/><rect x="427" y="221" width="9" height="19" rx="1.5" fill="#4a9ad9"/><rect x="439" y="218" width="19" height="22" rx="1.5" fill="#7b63b8"/><rect x="402" y="240" width="70" height="5" fill="#c99a55"/><rect x="407" y="256" width="17" height="24" rx="1.5" fill="#4a9ad9"/><rect x="427" y="265" width="15" height="15" rx="1.5" fill="#e2574c"/><rect x="445" y="263" width="15" height="17" rx="1.5" fill="#7b63b8"/><rect x="402" y="280" width="70" height="5" fill="#c99a55"/><rect x="407" y="303" width="11" height="17" rx="1.5" fill="#7b63b8"/><rect x="421" y="295" width="15" height="25" rx="1.5" fill="#12a064"/><rect x="439" y="305" width="18" height="15" rx="1.5" fill="#4a9ad9"/><rect x="402" y="320" width="70" height="5" fill="#c99a55"/><rect x="407" y="335" width="12" height="25" rx="1.5" fill="#7b63b8"/><rect x="422" y="345" width="17" height="15" rx="1.5" fill="#e58a2b"/><rect x="442" y="334" width="14" height="26" rx="1.5" fill="#f0a63a"/><rect x="402" y="360" width="70" height="5" fill="#c99a55"/><rect x="485" y="255" width="18" height="25" rx="1.5" fill="#4a9ad9"/><rect x="506" y="254" width="18" height="26" rx="1.5" fill="#1769b5"/><rect x="527" y="264" width="16" height="16" rx="1.5" fill="#1769b5"/><rect x="480" y="280" width="70" height="5" fill="#c99a55"/><rect x="485" y="293" width="18" height="27" rx="1.5" fill="#e2574c"/><rect x="506" y="302" width="9" height="18" rx="1.5" fill="#e58a2b"/><rect x="518" y="293" width="18" height="27" rx="1.5" fill="#12a064"/><rect x="480" y="320" width="70" height="5" fill="#c99a55"/><rect x="485" y="346" width="10" height="14" rx="1.5" fill="#fff"/><rect x="498" y="344" width="14" height="16" rx="1.5" fill="#12a064"/><rect x="515" y="343" width="13" height="17" rx="1.5" fill="#e2574c"/><rect x="531" y="345" width="8" height="15" rx="1.5" fill="#7b63b8"/><rect x="480" y="360" width="70" height="5" fill="#c99a55"/>
-        <rect x="402" y="198" width="148" height="197" fill="#bfe3ff" opacity=".22"/>
-        <rect x="463" y="290" width="5" height="40" rx="2" fill="#e7eef5"/><rect x="484" y="290" width="5" height="40" rx="2" fill="#e7eef5"/>
-        <rect x="488" y="216" width="54" height="34" rx="6" fill="#0d2444"/><text x="515" y="239" text-anchor="middle" fill="#ffd36b" font-family="Figtree,'Segoe UI',sans-serif" font-weight="700" font-size="17">24/7</text>
-
-        <rect x="580" y="188" width="14" height="6" fill="#55687f"/>
-        <rect x="592" y="166" width="46" height="50" rx="8" fill="#fff"/><path d="M609 174h12v11h11v12h-11v11h-12v-11h-11v-12h11z" fill="#12a064"/>
-        <g style="opacity:var(--star)"><path d="M66 395h302l34 35H20z" fill="url(#pool)"/><path d="M396 395h160l40 35H380z" fill="url(#pool)"/></g>
-        <rect x="30" y="391" width="560" height="7" fill="var(--wall2)"/>
-      </svg>
     </main>
+  </div>
+
+  <div class="photos" role="img" aria-label="Pictures of Health Care Pharmacy in Mian Channu: the shop in the evening, the glass front and the shelves inside">
+    <picture><source media="(min-width:1251px)" srcset="photos/shop-wide.webp" width="2000" height="923"><img src="photos/shop-1600.webp" srcset="photos/shop-900.webp 900w, photos/shop-1600.webp 1590w" sizes="(max-width:900px) 100vw, 75vw" width="1590" height="894" alt="" loading="eager" fetchpriority="high"></picture>
+    <picture><img src="photos/front-2000.webp" srcset="photos/front-900.webp 900w, photos/front-2000.webp 2000w" sizes="100vw" width="2000" height="923" alt="" loading="lazy"></picture>
+    <picture><img src="photos/inside-2000.webp" srcset="photos/inside-900.webp 900w, photos/inside-2000.webp 2000w" sizes="100vw" width="2000" height="923" alt="" loading="lazy"></picture>
   </div>
 </div>
 
@@ -269,6 +279,19 @@
   </div>
 </section>
 
+<section class="brands" id="brands">
+  <div class="wrap bhead">
+    <div><h2>All your trusted brands, right here</h2>
+    <p class="lead">You will find products from all of these companies at Health Care Pharmacy, Mian Channu. Tap one to ask about price and stock.</p></div>
+    <button class="pause" type="button" id="pause" aria-pressed="false">Pause</button>
+  </div>
+  <div class="wall" id="wall">
+    <div class="track"><ul><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Abbott." style="--b:#0072a8;background:#0072a8"><img loading="lazy" src="logos/abbott.svg" alt="Abbott"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20GSK." style="--b:#c8450a"><img loading="lazy" src="logos/gsk.svg" alt="GSK"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20PharmEvo." style="--b:#7a2f8f"><img loading="lazy" src="logos/pharmevo.png" alt="PharmEvo"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Sami." style="--b:#b3202c"><img loading="lazy" src="logos/sami.png" alt="Sami Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hamdard." style="--b:#08703c"><img loading="lazy" src="logos/hamdard.png" alt="Hamdard"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CCL." style="--b:#1c4fa0"><img loading="lazy" src="logos/ccl.png" alt="CCL Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nestl%C3%A9." style="--b:#63513d"><b>Nestlé</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Martin%20Dow." style="--b:#0b5c8a"><img loading="lazy" src="logos/martindow.svg" alt="Martin Dow"></a></li></ul><ul aria-hidden="true"><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Abbott." style="--b:#0072a8;background:#0072a8" tabindex="-1"><img loading="lazy" src="logos/abbott.svg" alt="Abbott"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20GSK." style="--b:#c8450a" tabindex="-1"><img loading="lazy" src="logos/gsk.svg" alt="GSK"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20PharmEvo." style="--b:#7a2f8f" tabindex="-1"><img loading="lazy" src="logos/pharmevo.png" alt="PharmEvo"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Sami." style="--b:#b3202c" tabindex="-1"><img loading="lazy" src="logos/sami.png" alt="Sami Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hamdard." style="--b:#08703c" tabindex="-1"><img loading="lazy" src="logos/hamdard.png" alt="Hamdard"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CCL." style="--b:#1c4fa0" tabindex="-1"><img loading="lazy" src="logos/ccl.png" alt="CCL Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nestl%C3%A9." style="--b:#63513d" tabindex="-1"><b>Nestlé</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Martin%20Dow." style="--b:#0b5c8a" tabindex="-1"><img loading="lazy" src="logos/martindow.svg" alt="Martin Dow"></a></li></ul><ul aria-hidden="true"><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Abbott." style="--b:#0072a8;background:#0072a8" tabindex="-1"><img loading="lazy" src="logos/abbott.svg" alt="Abbott"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20GSK." style="--b:#c8450a" tabindex="-1"><img loading="lazy" src="logos/gsk.svg" alt="GSK"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20PharmEvo." style="--b:#7a2f8f" tabindex="-1"><img loading="lazy" src="logos/pharmevo.png" alt="PharmEvo"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Sami." style="--b:#b3202c" tabindex="-1"><img loading="lazy" src="logos/sami.png" alt="Sami Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hamdard." style="--b:#08703c" tabindex="-1"><img loading="lazy" src="logos/hamdard.png" alt="Hamdard"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CCL." style="--b:#1c4fa0" tabindex="-1"><img loading="lazy" src="logos/ccl.png" alt="CCL Pharmaceuticals"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nestl%C3%A9." style="--b:#63513d" tabindex="-1"><b>Nestlé</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Martin%20Dow." style="--b:#0b5c8a" tabindex="-1"><img loading="lazy" src="logos/martindow.svg" alt="Martin Dow"></a></li></ul></div>
+    <div class="track back"><ul><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hilton." style="--b:#1a3f8b"><img loading="lazy" src="logos/hilton.png" alt="Hilton Pharma"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Qarshi." style="--b:#2b7a1f"><img loading="lazy" src="logos/qarshi.png" alt="Qarshi"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Highnoon." style="--b:#b8480b"><img loading="lazy" src="logos/highnoon.png" alt="Highnoon Laboratories"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nutrifactor." style="--b:#a3271f"><b>Nutrifactor</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nabiqasim." style="--b:#00707a;background:#0d2444"><img loading="lazy" src="logos/nabiqasim.png" alt="Nabiqasim"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Marhaba." style="--b:#8a5a00"><img loading="lazy" src="logos/marhaba.png" alt="Marhaba"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CarePlus." style="--b:#5b3fa0"><b>CarePlus</b><span>Adult diapers</span></a></li></ul><ul aria-hidden="true"><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hilton." style="--b:#1a3f8b" tabindex="-1"><img loading="lazy" src="logos/hilton.png" alt="Hilton Pharma"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Qarshi." style="--b:#2b7a1f" tabindex="-1"><img loading="lazy" src="logos/qarshi.png" alt="Qarshi"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Highnoon." style="--b:#b8480b" tabindex="-1"><img loading="lazy" src="logos/highnoon.png" alt="Highnoon Laboratories"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nutrifactor." style="--b:#a3271f" tabindex="-1"><b>Nutrifactor</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nabiqasim." style="--b:#00707a;background:#0d2444" tabindex="-1"><img loading="lazy" src="logos/nabiqasim.png" alt="Nabiqasim"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Marhaba." style="--b:#8a5a00" tabindex="-1"><img loading="lazy" src="logos/marhaba.png" alt="Marhaba"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CarePlus." style="--b:#5b3fa0" tabindex="-1"><b>CarePlus</b><span>Adult diapers</span></a></li></ul><ul aria-hidden="true"><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Hilton." style="--b:#1a3f8b" tabindex="-1"><img loading="lazy" src="logos/hilton.png" alt="Hilton Pharma"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Qarshi." style="--b:#2b7a1f" tabindex="-1"><img loading="lazy" src="logos/qarshi.png" alt="Qarshi"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Highnoon." style="--b:#b8480b" tabindex="-1"><img loading="lazy" src="logos/highnoon.png" alt="Highnoon Laboratories"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nutrifactor." style="--b:#a3271f" tabindex="-1"><b>Nutrifactor</b><span>Nutrition</span></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Nabiqasim." style="--b:#00707a;background:#0d2444" tabindex="-1"><img loading="lazy" src="logos/nabiqasim.png" alt="Nabiqasim"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20Marhaba." style="--b:#8a5a00" tabindex="-1"><img loading="lazy" src="logos/marhaba.png" alt="Marhaba"></a></li><li><a href="https://wa.me/923067426666?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20products%20from%20CarePlus." style="--b:#5b3fa0" tabindex="-1"><b>CarePlus</b><span>Adult diapers</span></a></li></ul></div>
+  </div>
+  <div class="wrap"><p class="also"><b>Also ask us about</b> Getz Pharma, Searle, Haleon, Novartis, Novo Nordisk, Bayer and Lucky Core.</p></div>
+</section>
+
 <section class="rx" id="prescription">
   <div class="wrap">
     <div class="txt">
@@ -279,7 +302,7 @@
     </div>
     <svg class="pic" viewBox="0 0 400 330" aria-hidden="true">
       <g transform="rotate(-7 130 200)"><rect x="24" y="52" width="210" height="300" rx="6" fill="#fff"/><rect x="24" y="52" width="210" height="44" rx="6" fill="#1fa56c"/><path d="M42 74h90" stroke="#fff" stroke-width="7" stroke-linecap="round"/><text x="42" y="146" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1769b5">Rx</text><path d="M44 176q12-12 22 0t22 0 22 0 22 0h44M44 206q10-10 20 0t20 0 20 0h60M44 236q12-12 22 0t22 0h50M44 266q10-10 20 0t20 0 20 0h30" fill="none" stroke="#6d8196" stroke-width="4" stroke-linecap="round"/></g>
-      <g transform="rotate(6 290 200)"><rect x="196" y="36" width="168" height="330" rx="24" fill="#050f1f"/><rect x="205" y="46" width="150" height="320" rx="16" fill="#e8f1ea"/><path d="M205 62a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v26H205z" fill="#087a4a"/><circle cx="226" cy="68" r="10" fill="#fff"/><path d="M244 68h70" stroke="#fff" stroke-width="7" stroke-linecap="round"/><rect x="244" y="104" width="100" height="112" rx="10" fill="#c9eed5"/><rect x="252" y="112" width="84" height="84" rx="5" fill="#fff"/><text x="260" y="138" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#1769b5">Rx</text><path d="M260 152h60M260 164h48M260 176h56" stroke="#8ea1b4" stroke-width="4" stroke-linecap="round"/><rect x="216" y="230" width="106" height="52" rx="10" fill="#fff"/><path d="M228 248h78M228 264h50" stroke="#8ea1b4" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="rotate(6 290 200)"><rect x="196" y="36" width="168" height="330" rx="24" fill="#050f1f"/><rect x="205" y="46" width="150" height="320" rx="16" fill="#e8f1ea"/><path d="M205 62a16 16 0 0 1 16-16h118a16 16 0 0 1 16 16v26H205z" fill="#087a4a"/><circle cx="226" cy="68" r="10" fill="#fff"/><path d="M244 68h70" stroke="#fff" stroke-width="7" stroke-linecap="round"/><g class="pop"><rect x="244" y="104" width="100" height="112" rx="10" fill="#c9eed5"/><rect x="252" y="112" width="84" height="84" rx="5" fill="#fff"/><text x="260" y="138" font-family="Georgia,serif" font-weight="700" font-size="20" fill="#1769b5">Rx</text><path d="M260 152h60M260 164h48M260 176h56" stroke="#8ea1b4" stroke-width="4" stroke-linecap="round"/></g><g class="pop"><rect x="216" y="230" width="106" height="52" rx="10" fill="#fff"/><path d="M228 248h78M228 264h50" stroke="#8ea1b4" stroke-width="5" stroke-linecap="round"/></g></g>
     </svg>
   </div>
 </section>
@@ -299,14 +322,14 @@
   </div>
 </section>
 
-<section class="review" id="reviews" aria-label="Google reviews">
+<section class="review" id="reviews">
   <div class="wrap">
-    <div class="score"><p class="num">5.0</p><div><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#f5a800"/></svg><p>19 Google reviews</p></div></div>
-    <figure>
-        <blockquote>&ldquo;Most reliable and trusted pharmacy in mian channu&rdquo;</blockquote>
-        <figcaption>khawar shahbaz, Google review</figcaption>
-      </figure>
-    <div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read all reviews</a><a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a review</a></div>
+    <div class="rhead"><h2>5.0 from 19 Google reviews</h2><div class="acts"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Health%20Care%20Pharmacy%20Mian%20Channu&amp;query_place_id=ChIJV3s9COo1IzkRWCjbbUCgpoM">Read all reviews</a><a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJV3s9COo1IzkRWCjbbUCgpoM">Write a review</a></div></div>
+    <div class="cards">
+      <a class="card" target="_blank" rel="noopener" aria-label="Open khawar shahbaz's review on Google" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tkWVJuWTBVR1pmT1ZoYVkydDFPVEpQYW0xaFRFRRAB!2m1!1s0x0:0x83a6a0406ddb2858"><figure><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><blockquote>Most reliable and trusted pharmacy in mian channu</blockquote><figcaption>- khawar shahbaz</figcaption></figure></a>
+      <a class="card" target="_blank" rel="noopener" aria-label="Open Azeem Azeemkhilji's review on Google" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2s1ck56QXRaM3BxVTI5cmIwdDVWbFl0TUZOMVVrRRAB!2m1!1s0x0:0x83a6a0406ddb2858"><figure><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><blockquote>Very good experience</blockquote><figcaption>- Azeem Azeemkhilji</figcaption></figure></a>
+      <a class="card" target="_blank" rel="noopener" aria-label="Open Farhana Shareen's review on Google" href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tSNE5saHVOV0oyUkV4ZlpuQm9OMVpRVDJscWVIYxAB!2m1!1s0x0:0x83a6a0406ddb2858"><figure><svg viewBox="0 0 120 24" role="img" aria-label="5 out of 5 stars"><path transform="translate(0)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(24)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(48)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(72)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/><path transform="translate(96)" d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z" fill="#0fae69"/></svg><blockquote>Good experience</blockquote><figcaption>- Farhana Shareen</figcaption></figure></a>
+    </div>
   </div>
 </section>
 
@@ -326,13 +349,15 @@
 <footer>
   <div class="wrap">
     <div>
-      <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#087a4a"/><path d="M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z" fill="#fff"/></svg>Health Care Pharmacy</div>
+      <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#fff"/><use href="#hc" x="5" y="5" width="38" height="38"/></svg>Health Care Pharmacy</div>
       <p>Corner of Street No. 14, near Railway Station, Mohalla Rehmania, Mian Channu 58000</p>
       <p><a href="tel:+923067426666">0306 7426666</a></p>
     </div>
     <p class="ur" lang="ur" dir="rtl">میاں چنوں میں 24 گھنٹے کھلی فارمیسی</p>
   </div>
 </footer>
+
+<a class="btn chat" href="https://wa.me/923067426666"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.300 18.900z" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"/></svg>Chat with us</a>
 
 <nav class="bar" aria-label="Quick contact">
   <a href="tel:+923067426666">Call</a>
@@ -341,8 +366,25 @@
 </nav>
 
 <script>
+  var root = document.documentElement;
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    root.classList.add('js');
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); seen.unobserve(x.target); } });
+    }, { threshold: .15 });
+    document.querySelectorAll('section h2, section .lead, .tile, .wall, .rx .btn, .pic, .visit dl, .visit iframe, .card, details').forEach(function (el) {
+      var i = [].indexOf.call(el.parentNode.children, el);
+      if (el.matches('.tile, .card, details')) el.style.setProperty('--d', i * .08 + 's');
+      el.classList.add('rv'); seen.observe(el);
+    });
+  }
   var t = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' }).format(new Date());
   document.getElementById('now').textContent = 'It is ' + t + ' and we are open';
+  document.getElementById('pause').addEventListener('click', function () {
+    var still = document.getElementById('wall').classList.toggle('still');
+    this.textContent = still ? 'Play' : 'Pause';
+    this.setAttribute('aria-pressed', still);
+  });
   document.getElementById('ask').addEventListener('submit', function (e) {
     var name = document.getElementById('med').value.trim();
     e.preventDefault();
